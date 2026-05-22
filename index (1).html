@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resources | KonesensESG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #123611;
+    --green: #2F4F3E;
+    --green-mid: #4A7C59;
+    --green-soft: #E8EFE8;
+    --green-paper: #F4F6F2;
+    --ink: #1A2419;
+    --ink-soft: #4A554A;
+    --ink-muted: #7A857A;
+    --rule: #D4DCD2;
+    --paper: #FAFBF8;
+    --white: #FFFFFF;
+    --accent: #C9A961;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter Tight', -apple-system, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top utility bar */
+  .util-bar {
+    background: var(--green-deep);
+    color: rgba(255,255,255,0.75);
+    font-size: 12px;
+    padding: 8px 0;
+    letter-spacing: 0.04em;
+  }
+  .util-bar a { color: rgba(255,255,255,0.9); text-decoration: none; }
+  .util-bar .container { display: flex; justify-content: space-between; align-items: center; }
+
+  /* Main header */
+  .site-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--rule);
+    padding: 18px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo-row { display: flex; align-items: center; gap: 14px; }
+  .logo-mark {
+    width: 44px; height: 44px;
+    background: var(--green-deep);
+    color: white;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+  }
+  .logo-text {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--green-deep);
+    letter-spacing: -0.01em;
+  }
+  .logo-text small {
+    display: block;
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 400;
+    font-size: 10px;
+    color: var(--ink-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  nav ul {
+    display: flex;
+    list-style: none;
+    gap: 32px;
+  }
+  nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    transition: color 0.15s;
+  }
+  nav a:hover { color: var(--green-mid); }
+  nav a.active {
+    color: var(--green-mid);
+    position: relative;
+  }
+  nav a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -24px;
+    left: 0; right: 0;
+    height: 2px;
+    background: var(--green-mid);
+  }
+
+  .container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* Hero section */
+  .hero {
+    background: var(--green-paper);
+    padding: 72px 0 56px;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 360px; height: 360px;
+    background: radial-gradient(circle, rgba(74,124,89,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { display: grid; grid-template-columns: 1.6fr 1fr; gap: 64px; align-items: end; position: relative; }
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 64px;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    color: var(--green-deep);
+    margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--green-mid);
+  }
+  .hero p.lede {
+    font-family: 'Fraunces', serif;
+    font-size: 21px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    font-weight: 400;
+    max-width: 620px;
+  }
+  .hero-meta {
+    border-left: 1px solid var(--green-mid);
+    padding-left: 24px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .hero-meta strong {
+    display: block;
+    color: var(--green-deep);
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  /* Featured strip */
+  .featured {
+    background: var(--green-deep);
+    color: white;
+    padding: 48px 0;
+  }
+  .featured-inner { display: grid; grid-template-columns: 200px 1fr auto; gap: 48px; align-items: center; }
+  .featured-tag {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--accent);
+  }
+  .featured-tag small {
+    display: block;
+    font-family: 'Inter Tight', sans-serif;
+    font-style: normal;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 8px;
+  }
+  .featured-title {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+  .featured-meta {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 10px;
+    letter-spacing: 0.04em;
+  }
+  .featured-cta {
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 14px 24px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .featured-cta:hover {
+    background: white;
+    color: var(--green-deep);
+  }
+
+  /* Filter bar */
+  .filter-bar {
+    padding: 32px 0 24px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .filter-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .filter-label {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+  .filter-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    border: 1px solid var(--rule);
+    background: transparent;
+    padding: 8px 16px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+    border-radius: 2px;
+  }
+  .chip:hover { border-color: var(--green-mid); color: var(--green-mid); }
+  .chip.active {
+    background: var(--green-deep);
+    border-color: var(--green-deep);
+    color: white;
+  }
+
+  /* Category sections */
+  .categories { padding: 64px 0 96px; }
+  .category {
+    margin-bottom: 80px;
+    scroll-margin-top: 100px;
+  }
+  .category-head {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 24px;
+    align-items: baseline;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .category-num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--green-mid);
+    font-weight: 400;
+  }
+  .category-title {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--green-deep);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .category-meta {
+    font-size: 12px;
+    color: var(--ink-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .category-desc {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    max-width: 720px;
+    margin-bottom: 32px;
+    font-weight: 400;
+  }
+
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .resource-card {
+    background: var(--white);
+    padding: 32px 32px 28px;
+    cursor: pointer;
+    transition: background 0.15s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 240px;
+  }
+  .resource-card:hover { background: var(--green-paper); }
+  .resource-card::after {
+    content: '→';
+    position: absolute;
+    top: 28px; right: 28px;
+    color: var(--green-mid);
+    font-size: 18px;
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .resource-card:hover::after { opacity: 1; transform: translateX(4px); }
+  .res-kind {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .res-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--green-deep);
+    margin-bottom: 12px;
+  }
+  .res-desc {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    margin-bottom: auto;
+    padding-bottom: 20px;
+  }
+  .res-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+  }
+  .res-foot .audience {
+    color: var(--ink-soft);
+    font-style: italic;
+    font-family: 'Fraunces', serif;
+    font-size: 12px;
+  }
+
+  /* Status indicator */
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .status-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+  }
+  .status.available .status-dot { background: var(--green-mid); }
+  .status.planned .status-dot { background: var(--accent); }
+  .status.available { color: var(--green-mid); }
+  .status.planned { color: #B89548; }
+
+  /* Newsletter footer block */
+  .signup {
+    background: var(--green-soft);
+    padding: 72px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .signup-inner { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; }
+  .signup h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 38px;
+    font-weight: 500;
+    color: var(--green-deep);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 18px;
+  }
+  .signup p {
+    font-size: 15.5px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    max-width: 520px;
+  }
+  .signup-form { display: flex; gap: 0; }
+  .signup-form input {
+    flex: 1;
+    padding: 16px 18px;
+    border: 1px solid var(--rule);
+    border-right: none;
+    background: white;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .signup-form input:focus { outline: none; border-color: var(--green-mid); }
+  .signup-form button {
+    background: var(--green-deep);
+    color: white;
+    border: none;
+    padding: 0 28px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .signup-form button:hover { background: var(--green-mid); }
+
+  /* Site footer */
+  footer.site-footer {
+    background: var(--green-deep);
+    color: rgba(255,255,255,0.75);
+    padding: 48px 0 32px;
+    font-size: 13px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 32px; }
+  .footer-grid h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 16px;
+    letter-spacing: 0.02em;
+  }
+  .footer-grid ul { list-style: none; }
+  .footer-grid li { margin-bottom: 8px; }
+  .footer-grid a { color: rgba(255,255,255,0.65); text-decoration: none; transition: color 0.15s; }
+  .footer-grid a:hover { color: white; }
+  .footer-bottom {
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+  }
+  .brand-line {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: rgba(255,255,255,0.85);
+    font-size: 15px;
+    margin-top: 12px;
+  }
+
+  /* Hidden state for filtering */
+  .category.hidden { display: none; }
+
+  @media (max-width: 900px) {
+    .hero h1 { font-size: 44px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 32px; }
+    .featured-inner { grid-template-columns: 1fr; gap: 20px; }
+    .resource-grid { grid-template-columns: 1fr; }
+    .signup-inner { grid-template-columns: 1fr; gap: 32px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    nav ul { gap: 18px; }
+    nav a { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Utility bar -->
+<div class="util-bar">
+  <div class="container">
+    <span>A Division of Konesens Development</span>
+    <span><a href="#">dashboard@konesensesg.com</a></span>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="logo-row">
+      <div class="logo-mark">K</div>
+      <div class="logo-text">
+        KonesensESG
+        <small>People, Planet & Purpose</small>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">The Why</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Supply Chains</a></li>
+        <li><a href="#" class="active">Resources</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <div class="eyebrow">Resources</div>
+      <h1>Reading for those <em>thinking carefully</em> about their supply chain.</h1>
+      <p class="lede">A working library of dashboard briefings, regulatory reading, field notes, and practical tools, drawn from the work Konesens is doing right now.</p>
+    </div>
+    <div class="hero-meta">
+      <strong>For three readers</strong>
+      The procurement or sustainability lead doing diligence. The executive making sense of a fast-moving landscape. The practitioner returning for substantive thinking.
+    </div>
+  </div>
+</section>
+
+<!-- Featured strip -->
+<section class="featured">
+  <div class="container featured-inner">
+    <div class="featured-tag">
+      <small>Featured this month</small>
+      Dashboard Brief
+    </div>
+    <div>
+      <div class="featured-title">What the KD Sustainability Insights Dashboard shows you that no one else does.</div>
+      <div class="featured-meta">14-page brief  ·  PDF  ·  For procurement and sustainability leads</div>
+    </div>
+    <a href="#" class="featured-cta">Download</a>
+  </div>
+</section>
+
+<!-- Filter bar -->
+<section class="filter-bar">
+  <div class="container filter-row">
+    <div class="filter-label">Browse by category</div>
+    <div class="filter-chips">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="dashboard">Dashboard Collateral</button>
+      <button class="chip" data-filter="regulatory">Regulatory Briefings</button>
+      <button class="chip" data-filter="field">Field Method Notes</button>
+      <button class="chip" data-filter="longform">Long-Form Thinking</button>
+      <button class="chip" data-filter="tools">Practical Tools</button>
+      <button class="chip" data-filter="webinars">Webinars</button>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="categories">
+  <div class="container">
+
+    <!-- 01 Dashboard Collateral -->
+    <div class="category" data-cat="dashboard">
+      <div class="category-head">
+        <div class="category-num">01 —</div>
+        <div class="category-title">Dashboard Collateral</div>
+        <div class="category-meta">4 resources</div>
+      </div>
+      <p class="category-desc">For the buyer doing diligence before a demo. Each piece answers a question that comes up before the meeting, so the conversation can begin further along.</p>
+      <div class="resource-grid">
+        <div class="resource-card">
+          <div class="res-kind">Two-page overview</div>
+          <div class="res-title">What the Dashboard Shows You That No One Else Does</div>
+          <div class="res-desc">A short brief structured around the buyer's question of what the platform makes visible that current tools do not. Written in the voice of the home page.</div>
+          <div class="res-foot">
+            <span class="status available"><span class="status-dot"></span>Available</span>
+            <span class="audience">For procurement leads</span>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="res-kind">Compliance brief</div>
+          <div class="res-title">How the Dashboard Supports CSDDD, LkSG, and UFLPA Work</div>
+          <div class="res-desc">A grounded read on what the platform contributes to compliance work under each framework, without claiming to file anything on behalf of the client.</div>
+          <div class="res-foot">
+            <span class="status available"><span class="status-dot"></span>Available</span>
+            <span class="audience">For sustainability leads</span>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="res-kind">Sample output</div>
+          <div class="res-title">A Morning Risk Briefing, Drawn from a Fictional Supplier Footprint</div>
+          <div class="res-desc">A walk through what the manager actually sees on login, using a constructed supplier base. The closest the buyer can get to the product without scheduling time.</div>
+          <div class="res-foot">
+            <span class="status available"><span class="status-dot"></span>Available</span>
+            <span class="audience">For all buyers</span>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="res-kind">FAQ</div>
+          <div class="res-title">Questions Buyers Ask Before Taking a Demo</div>
+          <div class="res-desc">The questions that come up most often in demo conversations, written so a buyer can hand it to their procurement or IT colleague without further translation.</div>
+          <div class="res-foot">
+            <span class="status available"><span class="status-dot"></span>Available</span>
+            <span class="audience">For buying teams</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 Regulatory Briefings -->
+    <div class="category" data-cat="regulatory">
+      <div class="category-head">
+        <div class="category-num">02 —</div>
+        <div class="category-title">Regulatory Briefings</div>
+        <div class="category-meta">4 resources</div>
+      </div>
+      <p class="category-desc">Short, current reading on the frameworks executives are being asked to comply with. Written in plain language, structured around what each framework requires a company to do.</p>
+      <div class="resource-grid">
+        <div class="resource-card">
+          <div class="res-kind">Regulatory brief</div>
+          <div class="res-title">CSDDD in Plain Language</div>
+          <div class="res-desc">A working guide to what the Corporate Sustainability Due Diligence Directive actually requires of a company, structured by obligation rather than legislative history.</div>
+          <div class="res-foot">
+            <span class="status available"><span class="status-dot"></span>Available</span>
+            <span class="audience">For executives</span>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="res-kind">Regulatory brief</div>
+          <div class="res-title">LkSG and the Companies Sourcing Into Germany</div>
+          <div class="res-desc">A focused brief on the German Supply Chain Due Diligence Act, with attention to the obligations that fall on suppliers and buyers in the German market.</div>
+          <div class="res-foot">
+            <span class="status available"><span class="status-dot"></span>Available</span>
+            <span class="audience">For compliance teams</span>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="res-kind">Regulatory brief</div>
+          <div class="res-title">UFLPA and the Evidentiary Standard</div>
+          <div class="res-desc">A read on the rebuttable presumption under the Uyghur Forced Labor Prevention Act and the supply chain visibility needed to meet it.</div>
+          <div class="res-foot">
+            <span class="status available"><span class="status-dot"></span>Available</span>
+            <span class="audience">For US importers</span>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="res-kind">Comparative reference</div>
+          <div class="res-title">Where the Frameworks Overlap, Where They Diverge</div>
+          <div class="res-desc">A short reference for companies managing CSDDD, LkSG, and UFLPA at once, mapping the overlap and the operational implications of the differences.</div>
+          <div class="res-foot">
+            <span class="status planned"><span class="status-dot"></span>Coming Q3</span>
+            <span class="audience">For multinational teams</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 Field Method Notes -->
+    <div class="category" data-cat="field">
+      <div class="category-head">
+        <div class="category-num">03 —</div>
+        <div class="category-title">Field Method Notes</div>
+        <div class="category-meta">3 resources</div>
+      </div>
+      <p class="category-desc">Short pieces drawn from real engagement work, written without client identifiers. The category that most clearly signals Konesens has practitioners, not just analysts.</p>
+      <div class="resource-grid">
+        <div class="resource-card">
+          <div class="res-kind">Method note</div>
+          <div class="res-title">Mapping Tier 2 Suppliers When You Only See Tier 1</div>
+          <div class="res-desc">The questions that produce useful answers, the questions that do not, and what to do with the gaps that remain. Three to five pages of working method.</div>
+          <div class="res-foot">
+            <span class="status available"><span class="status-dot"></span>Available</span>
+            <span class="audience">For supply chain teams</span>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="res-kind">Method note</div>
+          <div class="res-title">Designing a Grievance Channel Workers Will Actually Use</div>
+          <div class="res-desc">What is known about trust, language, and incentive in vulnerable populations, applied to the design of community and worker reporting mechanisms.</div>
+          <div class="res-foot">
+            <span class="status available"><span class="status-dot"></span>Available</span>
+            <span class="audience">For social impact leads</span>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="res-kind">Method note</div>
+          <div class="res-title">Reading Political Risk Without Overreacting</div>
+          <div class="res-desc">How to interpret political risk indicators for sourcing decisions without confusing short-term volatility with structural shift.</div>
+          <div class="res-foot">
+            <span class="status planned"><span class="status-dot"></span>Coming Q3</span>
+            <span class="audience">For procurement teams</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 Long-Form Thinking -->
+    <div class="category" data-cat="longform">
+      <div class="category-head">
+        <div class="category-num">04 —</div>
+        <div class="category-title">Long-Form Thinking</div>
+        <div class="category-meta">3 resources</div>
+      </div>
+      <p class="category-desc">The pieces a reader sends to a colleague with a note saying this is worth your time. One new piece per quarter, drawn from current engagement work rather than the news cycle.</p>
+      <div class="resource-grid">
+        <div class="resource-card">
+          <div class="res-kind">Essay</div>
+          <div class="res-title">Your Supply Chain Is a Map, Not a Spreadsheet</div>
+          <div class="res-desc">On why spreadsheet-based supply chain management cannot answer the questions companies are increasingly being asked, and what a geographic view changes.</div>
+          <div class="res-foot">
+            <span class="status available"><span class="status-dot"></span>Available</span>
+            <span class="audience">For sustainability leads</span>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="res-kind">Essay</div>
+          <div class="res-title">Why ESG Risk Management Needs to Start on the Ground</div>
+          <div class="res-desc">An argument for grounding risk work in the conditions workers and communities actually face, rather than the metrics that are easiest to count.</div>
+          <div class="res-foot">
+            <span class="status available"><span class="status-dot"></span>Available</span>
+            <span class="audience">For sustainability leads</span>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="res-kind">Essay</div>
+          <div class="res-title">The Supplier Your Risk Model Missed</div>
+          <div class="res-desc">On the suppliers that fall outside conventional risk models, why they do, and what attention they deserve.</div>
+          <div class="res-foot">
+            <span class="status available"><span class="status-dot"></span>Available</span>
+            <span class="audience">For risk teams</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 05 Practical Tools -->
+    <div class="category" data-cat="tools">
+      <div class="category-head">
+        <div class="category-num">05 —</div>
+        <div class="category-title">Practical Tools</div>
+        <div class="category-meta">3 resources</div>
+      </div>
+      <p class="category-desc">Resources that do work the visitor would otherwise have to do themselves, often shared internally within the prospect organization, which extends the firm's reach.</p>
+      <div class="resource-grid">
+        <div class="resource-card">
+          <div class="res-kind">Self-assessment</div>
+          <div class="res-title">Supply Chain Risk Self-Assessment</div>
+          <div class="res-desc">A short questionnaire that returns a qualitative read on where the visitor's organization stands relative to the practices Konesens sees across its engagements.</div>
+          <div class="res-foot">
+            <span class="status planned"><span class="status-dot"></span>Coming Q3</span>
+            <span class="audience">For any team</span>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="res-kind">Checklist</div>
+          <div class="res-title">What to Ask a Candidate ESG Data Vendor</div>
+          <div class="res-desc">A buyer-side checklist written from the procurement perspective, structured so it remains useful regardless of which vendor the buyer ultimately chooses.</div>
+          <div class="res-foot">
+            <span class="status planned"><span class="status-dot"></span>Coming Q3</span>
+            <span class="audience">For procurement teams</span>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="res-kind">Glossary</div>
+          <div class="res-title">Supply Chain and ESG Terminology</div>
+          <div class="res-desc">A working glossary for procurement and operations staff being pulled into sustainability conversations without a shared vocabulary.</div>
+          <div class="res-foot">
+            <span class="status planned"><span class="status-dot"></span>Coming Q4</span>
+            <span class="audience">For cross-functional teams</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 06 Webinars -->
+    <div class="category" data-cat="webinars">
+      <div class="category-head">
+        <div class="category-num">06 —</div>
+        <div class="category-title">Webinars & Recorded Conversations</div>
+        <div class="category-meta">2 resources</div>
+      </div>
+      <p class="category-desc">Live events build relationships. Recorded events extend their reach. The place where prospects can see Konesens engage with peers and regulators in real time.</p>
+      <div class="resource-grid">
+        <div class="resource-card">
+          <div class="res-kind">Webinar recording</div>
+          <div class="res-title">HRDD in Practice: A Conversation Across Frameworks</div>
+          <div class="res-desc">A recorded session covering human rights due diligence under UFLPA, LkSG, and CSDDD, with a short written summary that lets the visitor decide whether to watch.</div>
+          <div class="res-foot">
+            <span class="status available"><span class="status-dot"></span>Available</span>
+            <span class="audience">For compliance teams</span>
+          </div>
+        </div>
+        <div class="resource-card">
+          <div class="res-kind">Upcoming</div>
+          <div class="res-title">Forward Calendar of Sessions</div>
+          <div class="res-desc">The next sessions Konesens is participating in or hosting, with registration. Updated as the calendar develops.</div>
+          <div class="res-foot">
+            <span class="status available"><span class="status-dot"></span>View calendar</span>
+            <span class="audience">For all readers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Signup -->
+<section class="signup">
+  <div class="container signup-inner">
+    <div>
+      <h2>One brief, once a quarter. No more.</h2>
+      <p>A short update from Konesens covering what we have published, what we are watching, and what we are working on. Written for readers, not for distribution lists.</p>
+    </div>
+    <form class="signup-form" onsubmit="event.preventDefault(); alert('Demo only.');">
+      <input type="email" placeholder="Your work email" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo-text" style="color: white;">KonesensESG</div>
+        <div class="brand-line">People, Planet & Purpose</div>
+        <p style="margin-top: 18px; color: rgba(255,255,255,0.6); max-width: 320px; font-size: 13px; line-height: 1.6;">A division of Konesens Development. Sustainability, social equity, and supply chain intelligence for companies acting before disruption.</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">The Why</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Supply Chains</a></li>
+          <li><a href="#">Resources</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Dashboard Collateral</a></li>
+          <li><a href="#">Regulatory Briefings</a></li>
+          <li><a href="#">Field Method Notes</a></li>
+          <li><a href="#">Long-Form Thinking</a></li>
+          <li><a href="#">Practical Tools</a></li>
+          <li><a href="#">Webinars</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="mailto:dashboard@konesensesg.com">dashboard@konesensesg.com</a></li>
+          <li><a href="#">Schedule a Demo</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 KonesensESG. All Rights Reserved.</span>
+      <span>A Division of Konesens Development</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Filter behavior
+  const chips = document.querySelectorAll('.chip');
+  const categories = document.querySelectorAll('.category');
+
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      const filter = chip.dataset.filter;
+      categories.forEach(cat => {
+        if (filter === 'all' || cat.dataset.cat === filter) {
+          cat.classList.remove('hidden');
+        } else {
+          cat.classList.add('hidden');
+        }
+      });
+      if (filter !== 'all') {
+        const target = document.querySelector(`.category[data-cat="${filter}"]`);
+        if (target) target.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
